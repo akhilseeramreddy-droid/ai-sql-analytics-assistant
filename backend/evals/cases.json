@@ -1,0 +1,9 @@
+[
+ {"question": "How many orders are there in each status?", "reference": "SELECT status, COUNT(*) FROM orders GROUP BY status"},
+ {"question": "Which 5 products have sold the most units in delivered orders?", "reference": "SELECT p.name, SUM(o.quantity) q FROM orders o JOIN products p ON p.id=o.product_id WHERE o.status='delivered' GROUP BY p.id, p.name ORDER BY q DESC LIMIT 5"},
+ {"question": "Which products are below their reorder level?", "reference": "SELECT p.name FROM inventory i JOIN products p ON p.id=i.product_id WHERE i.quantity < i.reorder_level"},
+ {"question": "What is the average delivery time in days per carrier?", "reference": "SELECT carrier, AVG(DATEDIFF(delivery_date, ship_date)) FROM shipments WHERE delivery_date IS NOT NULL GROUP BY carrier"},
+ {"question": "How many orders were placed in each month of 2026?", "reference": "SELECT DATE_FORMAT(order_date,'%Y-%m'), COUNT(*) FROM orders GROUP BY 1 ORDER BY 1"},
+ {"question": "Which supplier has the most products?", "reference": "SELECT s.name, COUNT(*) c FROM products p JOIN suppliers s ON s.id=p.supplier_id GROUP BY s.id, s.name ORDER BY c DESC LIMIT 1"},
+ {"question": "Total quantity ordered per region?", "reference": "SELECT region, SUM(quantity) FROM orders GROUP BY region"}
+]

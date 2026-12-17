@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw   # development only: change before any shared deployment
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpw"]
+      interval: 5s
+      retries: 20
+  app:
+    build: .
+    env_file: .env
+    environment:
+      ADMIN_URL: mysql+pymysql://root:rootpw@db:3306/supply
+      READONLY_URL: mysql+pymysql://reader:readpw@db:3306/supply
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [appdata:/app/data]
+volumes:
+  dbdata:
+  appdata:

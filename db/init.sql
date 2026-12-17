@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS supply;
+CREATE USER IF NOT EXISTS 'reader'@'%' IDENTIFIED BY 'readpw';
+GRANT SELECT ON supply.* TO 'reader'@'%';
